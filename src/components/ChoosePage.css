@@ -1,0 +1,44 @@
+.choose-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3f4f6, #dbeafe);
+  font-family: Arial, sans-serif;
+  padding: 40px 20px;
+}
+
+.choose-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.btn-big {
+  display: block;
+  width: 250px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-hotel {
+  background: #007bff;
+}
+
+.btn-hotel:hover {
+  background: #0056b3;
+}
+
+.btn-parking {
+  background: #28a745;
+}
+
+.btn-parking:hover {
+  background: #1f7e32;
+}

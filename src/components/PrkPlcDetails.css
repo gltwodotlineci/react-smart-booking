@@ -1,0 +1,109 @@
+.reservation-buttons {
+  display: flex;
+  justify-content: center; /* centers horizontally */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-update {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn-delete {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn-confirm {
+  border: 2px solid blue;
+}
+
+.btn-close {
+  border: 2px solid blue;
+}
+
+.btn-delete-confirm {
+  border: 2px solid red;
+}
+
+
+.btn-reserve {
+  background-color: green;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.btn-confirm{
+  background-color: green;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  margin-right: 10px;
+}
+
+.btn-cancel{
+  background-color: red;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  margin-left: 10px;  
+}
+
+.btn-reserve:hover {
+  background-color: darkgreen;
+}
+
+.form-section {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.form-title {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row input {
+  margin-top: 4px;
+  padding: 6px;
+  font-size: 1rem;
+}
+
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;   /* bigger text */
+}
+
+.checkbox-row input[type="checkbox"] {
+  transform: scale(1.5);   /* makes checkbox bigger */
+  cursor: pointer;
+}
