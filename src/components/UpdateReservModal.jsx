@@ -36,95 +36,81 @@ function UpdateModal({ place, onClose, onConfirm }) {
       console.error("Update failed:__ ", error);
     }
   };
-  return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <h3>Update Reservation</h3>
-        <p>Parking spot reserved: {place.name}</p>
-        <label>Car Brand:  </label>
-        <input
-          type="text"
-          value={carBrand}
-          onChange={(e) => setCarBrand(e.target.value)}
-        /><br />
-        <label>Car Color:  </label>
-        <input
-          type="text"
-          value={carColor}
-          onChange={(e) => setCarColor(e.target.value)}
-        /><br />
-        <label>Plate Number:  </label>
-        <input
-          type="text"
-          value={carPlate}
-          onChange={(e) => setCarPlate(e.target.value)}
-        /><br />
+    return (
+      <div className="modal-overlay">
+        <div className="modal-box">
 
-    <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
-      <p style={{ margin: 0 }}>Checked In:</p>
+          <h3>Update Reservation</h3>
 
-      <label>
-        <input
-          type="radio"
-          name="checked_in"
-          checked={checkedIn === true}
-          onChange={() => {
-            setCheckedIn(true);
-          }}
-        />
-        Yes
-      </label>
+          <div className="form-section">
 
-      <label>
-        <input
-          type="radio"
-          name="checked_in"
-          checked={checkedIn === false}
-          onChange={() => {
-            setCheckedIn(false);
-          }}
-        />
-        No
-      </label>
-    </div>
+            <p className="form-title">
+              <strong>Parking:</strong> {place.name}
+            </p>
 
-    <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
-      <p style={{ margin: 0 }}>Payed:</p>
-      <label>
-        <input
-          type="radio"
-          name="payed"
-          checked={payed === true}
-          onChange={() => {
-            setPayed(true);
-          }}
-        />
-        Yes
-      </label>
+            <div className="form-row">
+              <label>Car Brand</label>
+              <input
+                type="text"
+                value={carBrand}
+                onChange={(e) => setCarBrand(e.target.value)}
+              />
+            </div>
 
-      <label>
-        <input
-          type="radio"
-          name="payed"
-          checked={payed === false}
-          onChange={() => {
-            setPayed(false);
-          }}
-        />
-        No
-      </label>
-    </div>
-    <div className="modal-buttons">
-          <button className="btn-confirm" onClick={handleConfirmUpdate}>
-            Confirm Update
-          </button>
-          <button className="btn-cancel" onClick={onClose}>
-            Cancel
-          </button>
+            <div className="form-row">
+              <label>Car Color</label>
+              <input
+                type="text"
+                value={carColor}
+                onChange={(e) => setCarColor(e.target.value)}
+              />
+            </div>
+
+            <div className="form-row">
+              <label>Plate Number</label>
+              <input
+                type="text"
+                value={carPlate}
+                onChange={(e) => setCarPlate(e.target.value)}
+              />
+            </div>
+
+            <div className="form-row checkbox-row">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={checkedIn}
+                  onChange={(e) => setCheckedIn(e.target.checked)}
+                />
+                Checked In
+              </label>
+            </div>
+
+            <div className="form-row checkbox-row">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={payed}
+                  onChange={(e) => setPayed(e.target.checked)}
+                />
+                Paid
+              </label>
+            </div>
+
+          </div>
+
+          <div className="modal-buttons">
+            <button className="btn-confirm" onClick={handleConfirmUpdate}>
+              Confirm Update
+            </button>
+            <button className="btn-cancel" onClick={onClose}>
+              Cancel
+            </button>
+          </div>
+
         </div>
       </div>
-    </div>
-  );
+    );
 }
 
 export default UpdateModal;

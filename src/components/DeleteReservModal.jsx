@@ -1,8 +1,13 @@
+import { useState } from "react";
 import { deleteReservation } from "../services/crudResServ";
 
+function DeleteReservModal({ onConfirm, onClose }) {
 
-function DeleteReservModal({ pk, onClose, onConfirm }) {
-  
+  const handleDelete = () => {
+    onConfirm();
+    onClose();
+  };
+
   return (
     <div className="modal-overlay">
       <div className="modal">
@@ -11,7 +16,7 @@ function DeleteReservModal({ pk, onClose, onConfirm }) {
         <p>Are you sure you want to delete this reservation?</p>
 
         <div className="modal-buttons">
-          <button className="btn-delete-confirm" onClick={onConfirm}>
+          <button className="btn-delete-confirm" onClick={handleDelete}>
             Yes
           </button>
 

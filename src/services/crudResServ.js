@@ -24,7 +24,7 @@ export async function getReservation(placePk, reservationId) {
 
 export async function createReservation(placePk, data) {
   const csrfToken = getCookie("csrftoken");
-  const response = await fetch(
+  const res = await fetch(
     `${baseUrl}/api/parking-places/${placePk}/parking-reservations/`,
     {
       method: "POST",
@@ -74,13 +74,14 @@ export async function updateReservation(placePk, reservationId, data) {
 
 // Delete the reservation
 export async function deleteReservation(placePk, reservationId) {
+  const csrfToken = getCookie("csrftoken");
   const response = await fetch(
     `${baseUrl}/api/parking-places/${placePk}/parking-reservations/${reservationId}/`,
     {
       method: "DELETE",
       credentials: "include",
       headers: {
-        "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken,
       },
     }
   );

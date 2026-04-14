@@ -33,9 +33,15 @@ function Calendar({ onCheckAvailability }) {
     }
 
     // Convert dates to YYYY-MM-DD format for API
-    const startStr = startDate.toISOString().split("T")[0];
-    const endStr = endDate.toISOString().split("T")[0];
+const formatToLocalDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
+const startStr = formatToLocalDate(startDate);
+const endStr = formatToLocalDate(endDate);
     // Pass dates up to parent (HomePage)
     onCheckAvailability(startStr, endStr);
   };
@@ -74,6 +80,9 @@ function Calendar({ onCheckAvailability }) {
           const dateObj = new Date(currentYear, currentMonth, day);
           const weekday = weekdays[dateObj.getDay()];
 
+          const isPast =
+              dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+          
           const isToday =
             day === today.getDate() &&
             currentMonth === today.getMonth() &&
@@ -96,21 +105,21 @@ function Calendar({ onCheckAvailability }) {
           return (
             <div
               key={day}
-              onClick={() => {
-                const selected = new Date(currentYear, currentMonth, day);
+onClick={() => {
+  if (isPast) return; // 🚫 block past dates
 
-                // First click OR restart selection
-                if (!startDate || (startDate && endDate)) {
-                  setStartDate(selected);
-                  setEndDate(null);
-                  return;
-                }
+  const selected = new Date(currentYear, currentMonth, day);
 
-                // Second click: only allow later date
-                if (selected > startDate) {
-                  setEndDate(selected);
-                }
-              }}
+  if (!startDate || (startDate && endDate)) {
+    setStartDate(selected);
+    setEndDate(null);
+    return;
+  }
+
+  if (selected > startDate) {
+    setEndDate(selected);
+  }
+}}
               className={`calendar-day
                 ${isToday ? "today" : ""}
                 ${isSelectedStart ? "selected-start" : ""}

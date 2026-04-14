@@ -39,6 +39,20 @@ function ParkingPlaces({ places = [], startDate, endDate }) {
                     <p style={{ color: "black" }}>
                       {place.actual_res.name_res}
                     </p>
+                        <p style={{ color: "black" }}>
+                          Checked In:{" "}
+                          <span
+                            style={{
+                              color: place.actual_res.checked_in
+                                ? "green"
+                                : "blue",
+                            }}
+                          >
+                            {place.actual_res.checked_in
+                              ? "Yes"
+                              : "NO"}
+                          </span>
+                        </p>
 
                   <button
                     onClick={(e) => {
@@ -52,6 +66,12 @@ function ParkingPlaces({ places = [], startDate, endDate }) {
                     {showDetails && (
                       <>
                         <p style={{ color: "black" }}>
+                          From: {new Date(place.actual_res.start_date).toLocaleDateString('fr-FR')}
+                        </p>                      
+                        <p style={{ color: "black" }}>
+                          To: {new Date(place.actual_res.end_date).toLocaleDateString('fr-FR')}
+                        </p> 
+                        <p style={{ color: "black" }}>
                           Car Brand: {place.actual_res.car_brand}
                         </p>
 
@@ -63,20 +83,7 @@ function ParkingPlaces({ places = [], startDate, endDate }) {
                           Plate Number: {place.actual_res.car_plate}
                         </p>
 
-                        <p style={{ color: "black" }}>
-                          Checked Status:{" "}
-                          <span
-                            style={{
-                              color: place.actual_res.checked_in
-                                ? "green"
-                                : "blue",
-                            }}
-                          >
-                            {place.actual_res.checked_in
-                              ? "Checked In"
-                              : "Not Checked"}
-                          </span>
-                        </p>
+
 
                         <p style={{ color: "black" }}>
                           Payment Status:{" "}
@@ -90,7 +97,7 @@ function ParkingPlaces({ places = [], startDate, endDate }) {
                         </p>
 
                         <p style={{ color: "black" }}>
-                          Total Days: {place.actual_res.total_days}
+                          Total Days: {place.actual_res.total_days+1}
                         </p>
                       </>
                     )}

@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import AuthPage from "./pages/AuthPage";
 import PlacePage from "./pages/PlacePage";
+import Layout from "./components/Layout";
 import "./App.css";
 
 
@@ -10,14 +11,27 @@ function App() {
     <Router>
       <Routes>
         {/* Main page with login */}
-        <Route path="/" element={<AuthPage />} />
-
+        <Route path="/"element={<AuthPage />} />
 
         {/* Page with calendar + parking list */}
-        <Route path="/calendar" element={<HomePage />} />
+        <Route
+          path="/calendar"
+          element={
+            <Layout>
+              <HomePage />
+            </Layout>
+            }
+        />
 
         {/* Page for a single parking place */}
-        <Route path="/places/:id" element={<PlacePage />} />
+        <Route
+          path="//places/:id"
+          element={
+            <Layout>
+              <PlacePage />
+            </Layout>
+            }
+        />
       </Routes>
     </Router>
   );

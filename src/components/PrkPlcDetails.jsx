@@ -23,7 +23,7 @@ function PrkPlcDetails({ id, start, end }) {
   const confirmCreate = (newReservation) => {
     setPlace((prev) => ({
       ...prev,
-      actual_res: newReservation, // or push into array if multiple
+      actual_res: newReservation,
     }));
   };
 
@@ -88,153 +88,184 @@ function PrkPlcDetails({ id, start, end }) {
     (reservation) => reservation.period_status === filterStatus
   );
 
-  return (
-    <div className="page-container">
+return (
+  <div className="page-container">
 
-      {place.is_available ? (
-        <p>
-          The parking <strong>{place.name}</strong> is{" "}
-          <span style={{ color: "green", fontWeight: "bold" }}>
-            available
-          </span>{" "}
-          <br />
-          from <strong>
-            {new Date(start).toLocaleDateString("fr-FR").replaceAll("/", "-")} 
-            </strong>{"  "}
-            to <strong>
+    <div className="form-section">
+
+      <p className="form-title">
+        The parking <strong>{place.name}</strong> is{" "}
+        <span className={place.is_available ? "status-available" : "status-unavailable"}>
+          {place.is_available ? "available" : "not available"}
+        </span>
+      </p>
+
+      <div className="form-row">
+        <span>
+          From{" "}
+          <strong>
+            {new Date(start).toLocaleDateString("fr-FR").replaceAll("/", "-")}
+          </strong>{" "}
+          to{" "}
+          <strong>
             {new Date(end).toLocaleDateString("fr-FR").replaceAll("/", "-")}
-            </strong>.
-            <div>
-              <button
-                className="btn-reserve"
-                onClick={() => setShowReserveModal(true)}
-              >
-                Reserve Parking
-              </button> 
-            </div>
-        </p>
-        
-      ) : (
-        <p>
-          The parking <strong>{place.name}</strong> is{" "}
-          <span style={{ color: "red", fontWeight: "bold" }}>
-            not available
-          </span>{" "}
-          from <strong>
-                {new Date(start).toLocaleDateString("fr-FR").replaceAll("/", "-")}
-              </strong>{" "}
-          to <strong>
-              {new Date(end).toLocaleDateString("fr-FR").replaceAll("/", "-")}
-            </strong>.
-        
-        </p>
-        
-      )}
-
-      {place.actual_res && (
-        <>
-          <p>It is reserved for {place.actual_res.name_res}</p>
-          <p>
-            Car Brand: {place.actual_res.car_brand}. Car Color:{" "}
-            {place.actual_res.car_color}
-          </p>
-          <p>Plate Number: {place.actual_res.car_plate}</p>
-          <p>Day reserved: {place.actual_res.total_days}</p>
-          <p>
-            Checked In: {place.actual_res.checked_in ? "Yes" : "No"}
-          </p>
-          <p>
-            Payment Status:{" "}
-            {place.actual_res.payed ? "Paid" : "Not Paid"}
-          </p>
-
-          <div className="reservation-buttons">
-            <button
-              className="btn-update"
-              onClick={() => setShowEditModal(true)}
-            >
-              Update
-            </button>
-
-            <button
-              className="btn-delete"
-              onClick={() => setShowDeleteModal(true)}
-            >
-              Delete
-            </button>
-          </div>
-        </>
-      )}
-
-      {showReserveModal && (
-        <CreateParkingModal
-          place={place}
-          start={start}
-          end={end}
-          onClose={() => setShowReserveModal(false)}
-          onConfirm={confirmCreate}
-        />
-      )}
-
-
-      {showEditModal && (
-        <UpdateModal
-          place={place}
-          onClose={() => setShowEditModal(false)}
-          onConfirm={confirmUpdate}
-        />
-      )}
-
-      {showDeleteModal && (
-        <DeleteReservModal
-          pk={place.actual_res.id}
-          onClose={() => setShowDeleteModal(false)}
-          onConfirm={confirmDelete}
-        />
-      )}
-
-      <hr />
-
-      <h3>
-        Reservations for parking spot <strong>{place.name}</strong>
-      </h3>
-
-      {/* Buttons to toggle between Future and Passed */}
-      <div style={{ marginBottom: "10px" }}>
-        <button
-          className={filterStatus === "F" ? "active-btn" : ""}
-          onClick={() => setFilterStatus("F")}
-        >
-          Future Reservations
-        </button>
-        <button
-          className={filterStatus === "P" ? "active-btn" : ""}
-          onClick={() => setFilterStatus("P")}
-          style={{ marginLeft: "10px" }}
-        >
-          Passed Reservations
-        </button>
+          </strong>
+        </span>
       </div>
 
-      {filteredReservations.length === 0 ? (
-  <p>No reservations found.</p>
+      {place.is_available && (
+        <div className="form-row">
+          <button
+            className="btn-reserve"
+            onClick={() => setShowReserveModal(true)}
+          >
+            Reserve Parking
+          </button>
+        </div>
+      )}
+
+    </div>
+
+    {place.actual_res && (
+      <div className="form-section">
+
+        <p className="form-title">
+          Reservation for {place.actual_res.name_res}
+        </p>
+
+        <div className="form-row">
+          <span>Car Brand: {place.actual_res.car_brand}</span>
+        </div>
+
+        <div className="form-row">
+          <span>Car Color: {place.actual_res.car_color}</span>
+        </div>
+
+        <div className="form-row">
+          <span>Plate Number: {place.actual_res.car_plate}</span>
+        </div>
+
+        <div className="form-row">
+          <span>Days reserved: {place.actual_res.total_days +1}</span>
+        </div>
+
+        <div className="form-row">
+          <span>Checked In: {place.actual_res.checked_in ? "Yes" : "No"}</span>
+        </div>
+
+        <div className="form-row">
+          <span>Payment Status: {place.actual_res.payed ? "Paid" : "Not Paid"}</span>
+        </div>
+
+        <div className="modal-buttons">
+          <button
+            className="btn-update"
+            onClick={() => setShowEditModal(true)}
+          >
+            Update
+          </button>
+
+          <button
+            className="btn-delete"
+            onClick={() => setShowDeleteModal(true)}
+          >
+            Delete
+          </button>
+        </div>
+
+      </div>
+    )}
+
+    {showReserveModal && (
+      <CreateParkingModal
+        place={place}
+        start={start}
+        end={end}
+        onClose={() => setShowReserveModal(false)}
+        onConfirm={confirmCreate}
+      />
+    )}
+
+    {showEditModal && (
+      <UpdateModal
+        place={place}
+        onClose={() => setShowEditModal(false)}
+        onConfirm={confirmUpdate}
+      />
+    )}
+
+    {showDeleteModal && (
+      <DeleteReservModal
+        pk={place.actual_res.id}
+        onClose={() => setShowDeleteModal(false)}
+        onConfirm={confirmDelete}
+      />
+    )}
+
+    <hr />
+
+    <h3>
+      Reservations for parking spot <strong>{place.name}</strong>
+    </h3>
+
+    <div className="filter-buttons">
+      <button
+        className={filterStatus === "F" ? "active-btn" : ""}
+        style={{ border: "3px solid rgb(32, 134, 198)", textAlign: "center" }}
+        onClick={() => setFilterStatus("F")}
+      >
+        Future Reservations
+      </button>
+
+      <button
+        className={filterStatus === "P" ? "active-btn" : ""}
+        style={{ border: "3px  solid rgb(32, 134, 198)", textAlign: "center" }}
+        onClick={() => setFilterStatus("P")}
+      >
+        Passed Reservations
+      </button>
+    </div>
+
+    {filteredReservations.length === 0 ? (
+      <p>No reservations found.</p>
     ) : (
       filteredReservations.map((reservation, index) => (
-        <div key={index} style={{ marginBottom: "20px", padding: "10px", border: "1px solid #ccc", borderRadius: "8px" }}>
-          <p style={{ fontSize: "24px", fontWeight: "bold" }}>Reservation Name: {reservation.name_res}</p>
-          <p style={{ fontSize: "20px" }}>Start Date: {reservation.start_date}</p>
-          <p style={{ fontSize: "20px" }}>End Date: {reservation.end_date}</p>
-          <p style={{ fontSize: "20px" }}>Car Brand: {reservation.car_brand}</p>
-          <p style={{ fontSize: "20px" }}>Car Color: {reservation.car_color}</p>
-          <p style={{ fontSize: "20px" }}>Plate Number: {reservation.car_plate}</p>
-          <p style={{ fontSize: "20px" }}>Day reserved: {reservation.total_days}</p>
-          <hr />
+        <div key={index} className="reservation-card">
+
+          <p className="reservation-title">
+            {reservation.name_res}
+          </p>
+
+          <div className="form-row">
+            <span>Start: {reservation.start_date}</span>
+          </div>
+
+          <div className="form-row">
+            <span>End: {reservation.end_date}</span>
+          </div>
+
+          <div className="form-row">
+            <span>Car Brand: {reservation.car_brand}</span>
+          </div>
+
+          <div className="form-row">
+            <span>Car Color: {reservation.car_color}</span>
+          </div>
+
+          <div className="form-row">
+            <span>Plate: {reservation.car_plate}</span>
+          </div>
+
+          <div className="form-row">
+            <span>Days: {reservation.total_days+1}</span>
+          </div>
+
         </div>
       ))
     )}
 
-    </div>
-  );
+  </div>
+);
 }
 
 export default PrkPlcDetails;

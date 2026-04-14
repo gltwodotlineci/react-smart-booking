@@ -32,7 +32,7 @@ export default function AuthPage() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch("/api/auth/check/", {
+        const response = await fetch("/api/me/", {
           method: "GET",
           credentials: "include",
         });
@@ -49,7 +49,7 @@ export default function AuthPage() {
 
         console.log("CHECK AUTH DATA:", data);
 
-        if (response.ok && data.authenticated) {
+        if (response.status === 200) {
           setLoggedIn(true);
         } else {
           setLoggedIn(false);

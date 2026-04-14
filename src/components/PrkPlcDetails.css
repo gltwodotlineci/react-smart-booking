@@ -23,7 +23,7 @@
   border-radius: 4px;
 }
 
-.btn-confirm {
+.btn-confirm{
   border: 2px solid blue;
 }
 
@@ -31,7 +31,7 @@
   border: 2px solid blue;
 }
 
-.btn-delete-confirm {
+.btn-delete-confirm{
   border: 2px solid red;
 }
 
@@ -70,6 +70,15 @@
   margin-left: 10px;  
 }
 
+.active-btn{
+  background-color: rgb(32, 134, 198);
+  color: white;
+  margin-top: 10px;
+  margin-right: 10px;
+  margin-left: 10px;
+  border-radius: 4px;
+}
+
 .btn-reserve:hover {
   background-color: darkgreen;
 }
@@ -100,10 +109,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.2rem;   /* bigger text */
+  font-size: 1.2rem;
 }
 
 .checkbox-row input[type="checkbox"] {
-  transform: scale(1.5);   /* makes checkbox bigger */
+  transform: scale(1.5);
   cursor: pointer;
 }

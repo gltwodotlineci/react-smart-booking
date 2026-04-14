@@ -2,8 +2,7 @@ import { useState } from "react";
 import { createReservation } from "../services/crudResServ";
 
 
-function CreateParkingModal({ place, start, end, onClose }) {
-
+function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
   const formatForInput = (date) => {
     const d = new Date(date);
     const year = d.getFullYear();
@@ -23,33 +22,34 @@ function CreateParkingModal({ place, start, end, onClose }) {
   const [paid, setPaid] = useState(false);
 
   const handleConfirmCreate = async() => {
-    // Only required validation
-    if (!startDate || !endDate || !nameRes) {
-      alert("Start and End date and Name are required");
-      return;
-    }
-
-    // Prepare payload for your API
-    const data = {
-      parking_place: place.pk,
-      name_res: nameRes,
-      room: room,
-      start_date: startDate +"T12:00:00Z",
-      end_date: endDate +"T11:59:00Z",
-      car_brand: carBrand,
-      car_color: carColor,
-      car_plate: plateNumber,
-      checked_in: checkedIn,
-      paid: paid,
-    };
-
     try{
-      await createReservation(place.pk, data);
-      onConfirm(data);
-      onClose();
-    } catch (error) {
-      console.error("Update failed:__ ", error);
-    }
+
+      // Only required validation
+      if (!startDate || !endDate || !nameRes) {
+        alert("Start and End date and Name are required");
+        return;
+      }
+
+      // Prepare payload for your API
+      const data = {
+        parking_place: place.pk,
+        name_res: nameRes,
+        room: room,
+        start_date: startDate +"T12:00:00Z",
+        end_date: endDate +"T11:59:00Z",
+        car_brand: carBrand,
+        car_color: carColor,
+        car_plate: plateNumber,
+        checked_in: checkedIn,
+        paid: paid,
+      };
+
+        await createReservation(place.pk, data);
+        onConfirm(data);
+        onClose();
+      } catch (error) {
+        console.error("Update failed:__ ", error);
+      }
   };
 
   return (
@@ -157,7 +157,7 @@ function CreateParkingModal({ place, start, end, onClose }) {
         </div>
 
         <div className="modal-buttons">
-          <button className="btn-confirm-creation" onClick={handleConfirmCreate}>
+          <button className="btn-confirm" onClick={handleConfirmCreate}>
             Confirm
           </button>
 
