@@ -9,9 +9,11 @@ import UpdateModal from "./UpdateReservModal";
 import DeleteReservModal from "./DeleteReservModal";
 import CreateParkingModal from "./CreateParkReserv";
 
-function PrkPlcDetails({ id, start, end }) {
+function PrkPlcDetails({id, start, end }) {
   const [place, setPlace] = useState(null);
-  const [reservations, setReservations] = useState([]);
+  const [reservations, setReservations] = useState();
+  const [startDate, setStartDate] = useState();
+  const [endDate, setEndDate] = useState();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -101,16 +103,7 @@ return (
       </p>
 
       <div className="form-row">
-        <span>
-          From{" "}
-          <strong>
-            {new Date(start).toLocaleDateString("fr-FR").replaceAll("/", "-")}
-          </strong>{" "}
-          to{" "}
-          <strong>
-            {new Date(end).toLocaleDateString("fr-FR").replaceAll("/", "-")}
-          </strong>
-        </span>
+
       </div>
 
       {place.is_available && (
@@ -131,6 +124,18 @@ return (
 
         <p className="form-title">
           Reservation for {place.actual_res.name_res}
+        </p>
+
+        <p>
+          <div className="form-row">
+            <label><strong>From:{" "}</strong>    {new Date(place.actual_res.start_date).toLocaleDateString("fr-FR")}</label>
+
+          </div>
+
+          <div className="form-row">
+            <label><strong>To:{" "}</strong>    {new Date(place.actual_res.end_date).toLocaleDateString("fr-FR")}</label>
+
+          </div>
         </p>
 
         <div className="form-row">

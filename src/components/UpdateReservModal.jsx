@@ -3,6 +3,15 @@ import { updateReservation } from "../services/crudResServ";
 
 
 function UpdateModal({ place, onClose, onConfirm }) {
+  const formatForInput = (date) => {
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
+
   const [startDate, setStartDate] = useState(place.actual_res.start_date);
   const [endDate, setEndDate] = useState(place.actual_res.end_date);
   const [checkedIn, setCheckedIn] = useState(place.actual_res.checked_in);
@@ -47,6 +56,24 @@ function UpdateModal({ place, onClose, onConfirm }) {
             <p className="form-title">
               <strong>Parking:</strong> {place.name}
             </p>
+            <div className="form-row">
+              <label><strong>From:</strong></label>
+              <input
+                type="date"
+                value={formatForInput(startDate)}
+                onChange={(e) => setStartDate(e.target.value)}
+              />
+            </div>
+
+            <div className="form-row">
+              <label><strong>To:</strong></label>
+              <input
+                type="date"
+                value={formatForInput(endDate)}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </div>
+
 
             <div className="form-row">
               <label>Car Brand</label>

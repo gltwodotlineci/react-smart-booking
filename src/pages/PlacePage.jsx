@@ -10,22 +10,12 @@ function PlacePage() {
   const start = searchParams.get("start");
   const end = searchParams.get("end");
 
-  // Function that can be passed to the child component
-  const onCheckAvailability = (startDate, endDate) => {
-    console.log("Checking availability for:", id);
-    console.log("Start:", startDate);
-    console.log("End:", endDate);
-
-    // You could call an API here if needed
-  };
-
   return (
     <div className="page-container">
       <PrkPlcDetails
         id={id}
         start={start}
         end={end}
-        onCheckAvailability={onCheckAvailability}
       />
     </div>
   );
