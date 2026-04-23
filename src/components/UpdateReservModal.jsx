@@ -2,6 +2,20 @@ import { useState } from "react";
 import { updateReservation } from "../services/crudResServ";
 
 
+const formatForInputDateTime = (dateValue) => {
+  const date = new Date(dateValue);
+
+  if (isNaN(date.getTime())) return "";
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+};
+
 function UpdateModal({ place, onClose, onConfirm }) {
   const formatForInput = (date) => {
     const d = new Date(date);
@@ -19,6 +33,8 @@ function UpdateModal({ place, onClose, onConfirm }) {
   const [carBrand, setCarBrand] = useState(place.actual_res.car_brand || "");
   const [carColor, setCarColor] = useState(place.actual_res.car_color || "");  
   const [carPlate, setCarPlate] = useState(place.actual_res.car_plate || "");
+  const [additionalHours, setAdditionalHours] = useState(0);
+
   const handleConfirmUpdate = async () => {
     try {
       if (!startDate || !endDate) {
@@ -58,20 +74,20 @@ function UpdateModal({ place, onClose, onConfirm }) {
             </p>
             <div className="form-row">
               <label><strong>From:</strong></label>
-              <input
-                type="date"
-                value={formatForInput(startDate)}
-                onChange={(e) => setStartDate(e.target.value)}
-              />
+            <input
+              type="datetime-local"
+              value={formatForInputDateTime(place.actual_res.start_date)}
+              onChange={(e) => setStartDate(e.target.value)}
+            />
             </div>
 
             <div className="form-row">
               <label><strong>To:</strong></label>
-              <input
-                type="date"
-                value={formatForInput(endDate)}
-                onChange={(e) => setEndDate(e.target.value)}
-              />
+            <input
+              type="datetime-local"
+              value={formatForInputDateTime(place.actual_res.end_date)}
+              onChange={(e) => setEndDate(e.target.value)}
+            />
             </div>
 
 
@@ -123,6 +139,41 @@ function UpdateModal({ place, onClose, onConfirm }) {
                 Paid
               </label>
             </div>
+<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+  <label style={{ margin: 0 }}>
+    <strong>Additional hours:</strong>
+  </label>
+
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <button
+          type="button"
+          onClick={() => setAdditionalHours(Math.max(0, additionalHours - 1))}
+          style={{
+            fontSize: "20px",
+            padding: "4px 10px",
+            cursor: "pointer",
+          }}
+        >
+          -
+        </button>
+
+        <span style={{ fontSize: "20px", minWidth: "20px", textAlign: "center" }}>
+          {additionalHours}
+        </span>
+
+        <button
+          type="button"
+          onClick={() => setAdditionalHours(Math.min(5, additionalHours + 1))}
+          style={{
+            fontSize: "20px",
+            padding: "4px 10px",
+            cursor: "pointer",
+          }}
+        >
+          +
+        </button>
+      </div>
+    </div>
 
           </div>
 

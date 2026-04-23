@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from "react";
 import "./AuthPage.css";
 import ChoosePage from "../components/ChoosePage";
-const baseUrl = import.meta.env.VITE_API_BASE_URL;
 
+const baseUrl = import.meta.env.VITE_API_BASE_URL;
 
 function getCookie(name) {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
-  if (parts.length === 2) return parts.pop().split(';').shift();
+  if (parts.length === 2) return parts.pop().split(";").shift();
   return null;
 }
 
-
 export default function AuthPage() {
   const [activeTab, setActiveTab] = useState("login");
+
   const [loginData, setLoginData] = useState({
     username: "",
     password: "",
@@ -37,18 +37,6 @@ export default function AuthPage() {
           credentials: "include",
         });
 
-        const rawText = await response.text();
-        console.log("CHECK AUTH RAW RESPONSE:", rawText);
-
-        let data = {};
-        try {
-          data = rawText ? JSON.parse(rawText) : {};
-        } catch (jsonError) {
-          console.warn("Check auth JSON parse failed:", jsonError);
-        }
-
-        console.log("CHECK AUTH DATA:", data);
-
         if (response.status === 200) {
           setLoggedIn(true);
         } else {
@@ -63,7 +51,7 @@ export default function AuthPage() {
     checkAuth();
   }, []);
 
-  // Handle login input changes
+  // LOGIN INPUT
   const handleLoginChange = (e) => {
     setLoginData({
       ...loginData,
@@ -71,7 +59,7 @@ export default function AuthPage() {
     });
   };
 
-  // Handle signup input changes
+  // SIGNUP INPUT
   const handleSignupChange = (e) => {
     setSignupData({
       ...signupData,
@@ -79,10 +67,11 @@ export default function AuthPage() {
     });
   };
 
-  // Login submit
+  // LOGIN
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     const csrfToken = getCookie("csrftoken");
+
     try {
       const response = await fetch(`${baseUrl}/api/auth/login/`, {
         method: "POST",
@@ -97,35 +86,21 @@ export default function AuthPage() {
         }),
       });
 
-      const rawText = await response.text();
-
-      let data = {};
-      try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch (jsonError) {
-        console.warn("Login JSON parse failed:", jsonError);
-      }
-
       if (response.ok) {
-        console.log("LOGIN SUCCESS:");
         setLoggedIn(true);
       } else {
-        console.error("LOGIN FAILED DATA:", data);
-        alert(
-          data.detail ||
-            data.Invalid ||
-            data.error ||
-            "Erreur login (voir console)"
-        );
+        const data = await response.json().catch(() => ({}));
+        alert(data.detail || "Erreur login");
       }
     } catch (error) {
-      console.error("REAL FETCH ERROR:", error);
-      alert("Erreur réseau/fetch. Regarde la console (F12).");
+      console.error("Login error:", error);
     }
   };
 
-  // Logout
+  // LOGOUT
   const handleLogout = async () => {
+    const csrfToken = getCookie("csrftoken");
+
     try {
       const response = await fetch(`${baseUrl}/api/auth/logout/`, {
         method: "POST",
@@ -136,26 +111,16 @@ export default function AuthPage() {
         credentials: "include",
       });
 
-      const rawText = await response.text();
-      console.log("LOGOUT RAW RESPONSE:", rawText);
-
-      let data = {};
-      try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch (jsonError) {
-        console.warn("Logout JSON parse failed:", jsonError);
+      if (response.ok) {
+        setLoggedIn(false);
       }
-
-      console.log("LOGOUT DATA:", data);
-      setLoggedIn(false);
     } catch (error) {
       console.error("Logout failed:", error);
-      alert("Erreur logout.");
     }
   };
 
-  // Signup submit (frontend only for now)
-  const handleSignupSubmit = (e) => {
+  // SIGNUP (FIXED)
+  const handleSignupSubmit = async (e) => {
     e.preventDefault();
 
     if (signupData.password1 !== signupData.password2) {
@@ -163,11 +128,55 @@ export default function AuthPage() {
       return;
     }
 
-    console.log("Signup data:", signupData);
-    alert("Inscription effectuée ! (backend pas encore branché)");
+    const csrfToken = getCookie("csrftoken");
+
+    try {
+      const response = await fetch(`${baseUrl}/api/users/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": csrfToken,
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          email: signupData.email,
+          username: signupData.username,
+          password: signupData.password1,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        console.log("SIGNUP SUCCESS:", data);
+
+        // 🔥 IMPORTANT FIX: go directly to logged-in page
+        setLoggedIn(true);
+
+        // reset form
+        setSignupData({
+          email: "",
+          username: "",
+          password1: "",
+          password2: "",
+        });
+
+      } else {
+        console.error("SIGNUP FAILED:", data);
+        alert(
+          data.username ||
+          data.email ||
+          data.password ||
+          data.detail ||
+          "Erreur inscription"
+        );
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+    }
   };
 
-  // If logged in, show ChoosePage
+  // IF LOGGED IN → SHOW APP
   if (loggedIn) {
     return <ChoosePage onLogout={handleLogout} />;
   }
@@ -188,6 +197,7 @@ export default function AuthPage() {
           >
             Login
           </button>
+
           <button
             type="button"
             className={activeTab === "signup" ? "tab active" : "tab"}

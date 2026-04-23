@@ -1,3 +1,34 @@
+.btn-back {
+  background-color: #2086c6;
+  margin-bottom: 20px;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: #176aa0;
+  transform: translateY(-2px);
+}
+
+.btn-back:active {
+  transform: translateY(0);
+}
+
+/* optional: subtle shadow */
+.btn-back {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
 .reservation-buttons {
   display: flex;
   justify-content: center; /* centers horizontally */

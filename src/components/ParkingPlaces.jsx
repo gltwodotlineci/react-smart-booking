@@ -20,7 +20,13 @@ function ParkingPlaces({ places = [], startDate, endDate }) {
               className="place-card"
               onClick={() => {
                 if (!startDate || !endDate) return;
-                navigate(`/places/${place.pk}?start=${startDate}&end=${endDate}`);
+              navigate(`/places/${place.pk}?start=${startDate}&end=${endDate}`, {
+                state: {
+                  places,
+                  startDate,
+                  endDate,
+                },
+              });
               }}
             >
               <div className="place-name">

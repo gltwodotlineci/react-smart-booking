@@ -40,3 +40,15 @@ export async function fetchParkingReservations(id) {
 
   return await response.json();
 }
+
+export function formatDateTime(dateValue){
+  const date = new Date(dateValue);
+
+  const datePart = date.toLocaleDateString("fr-FR");
+  const timePart = date.toLocaleTimeString("fr-FR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  return `${datePart} ${timePart}`;
+};

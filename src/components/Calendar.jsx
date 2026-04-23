@@ -33,17 +33,18 @@ function Calendar({ onCheckAvailability }) {
     }
 
     // Convert dates to YYYY-MM-DD format for API
-const formatToLocalDate = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
+  const formatToLocalDate = (date, time="00:00:00") => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day} ${time}`;
+  };
 
-const startStr = formatToLocalDate(startDate);
-const endStr = formatToLocalDate(endDate);
-    // Pass dates up to parent (HomePage)
-    onCheckAvailability(startStr, endStr);
+  const startStr = formatToLocalDate(startDate, "12:00:00");
+
+  const endStr = formatToLocalDate(endDate, "11:59:00");
+  // Pass dates up to parent (HomePage)
+  onCheckAvailability(startStr, endStr);
   };
 
   const changeMonth = (direction) => {
@@ -105,16 +106,16 @@ const endStr = formatToLocalDate(endDate);
           return (
             <div
               key={day}
-onClick={() => {
-  if (isPast) return; // 🚫 block past dates
+      onClick={() => {
+        if (isPast) return;
 
-  const selected = new Date(currentYear, currentMonth, day);
+        const selected = new Date(currentYear, currentMonth, day);
 
-  if (!startDate || (startDate && endDate)) {
-    setStartDate(selected);
-    setEndDate(null);
-    return;
-  }
+        if (!startDate || (startDate && endDate)) {
+          setStartDate(selected);
+          setEndDate(null);
+          return;
+        }
 
   if (selected > startDate) {
     setEndDate(selected);

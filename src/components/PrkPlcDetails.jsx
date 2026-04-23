@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
 import {
   fetchParkingPlaceDetails,
-  fetchParkingReservations
+  fetchParkingReservations,
+  formatDateTime,
 } from "../services/parkingService";
 import { deleteReservation } from "../services/crudResServ";
 import "./PrkPlcDetails.css";
 import UpdateModal from "./UpdateReservModal";
 import DeleteReservModal from "./DeleteReservModal";
 import CreateParkingModal from "./CreateParkReserv";
+import { useNavigate } from "react-router-dom";
+
+
 
 function PrkPlcDetails({id, start, end }) {
+  const navigate = useNavigate();
+
   const [place, setPlace] = useState(null);
   const [reservations, setReservations] = useState();
   const [startDate, setStartDate] = useState();
@@ -94,7 +100,9 @@ return (
   <div className="page-container">
 
     <div className="form-section">
-
+    <button className="btn-back" onClick={() => navigate(-1)}>
+      ← Back
+    </button>
       <p className="form-title">
         The parking <strong>{place.name}</strong> is{" "}
         <span className={place.is_available ? "status-available" : "status-unavailable"}>
@@ -128,12 +136,11 @@ return (
 
         <p>
           <div className="form-row">
-            <label><strong>From:{" "}</strong>    {new Date(place.actual_res.start_date).toLocaleDateString("fr-FR")}</label>
-
+            <label><strong>From:{" "}</strong> {formatDateTime(place.actual_res.start_date)}</label>
           </div>
 
           <div className="form-row">
-            <label><strong>To:{" "}</strong>    {new Date(place.actual_res.end_date).toLocaleDateString("fr-FR")}</label>
+            <label><strong>To:{" "}</strong>    {formatDateTime(place.actual_res.end_date)}</label>
 
           </div>
         </p>

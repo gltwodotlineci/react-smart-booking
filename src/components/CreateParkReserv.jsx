@@ -20,6 +20,7 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
   const [plateNumber, setPlateNumber] = useState("");
   const [checkedIn, setCheckedIn] = useState(false);
   const [paid, setPaid] = useState(false);
+  const [checkedOut, setCheckedOut] = useState(false);
 
   const handleConfirmCreate = async() => {
     try{
@@ -42,6 +43,7 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
         car_plate: plateNumber,
         checked_in: checkedIn,
         paid: paid,
+        checked_out: checkedOut
       };
 
         await createReservation(place.pk, data);
@@ -151,6 +153,17 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
                 onChange={(e) => setPaid(e.target.checked)}
               />
               Paid
+            </label>
+          </div>
+
+          <div className="form-row checkbox-row">
+            <label>
+              <input
+                type="checkbox"
+                checked={checkedOut}
+                onChange={(e) => setCheckedOut(e.target.checked)}
+              />
+              Checked Out
             </label>
           </div>
 
