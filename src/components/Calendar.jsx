@@ -67,6 +67,7 @@ function Calendar({ onCheckAvailability }) {
 
   return (
     <div className="calendar">
+
       <h3>Choose a date for your parking reservation:</h3>
 
       <div className="calendar-header">

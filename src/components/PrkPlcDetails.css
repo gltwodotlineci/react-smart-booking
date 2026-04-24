@@ -147,3 +147,13 @@
   transform: scale(1.5);
   cursor: pointer;
 }
+
+.status-green {
+  color: green;
+  font-weight: bold;
+}
+
+.status-red {
+  color: red;
+  font-weight: bold;
+}

@@ -34,7 +34,7 @@ function UpdateModal({ place, onClose, onConfirm }) {
   const [carColor, setCarColor] = useState(place.actual_res.car_color || "");  
   const [carPlate, setCarPlate] = useState(place.actual_res.car_plate || "");
   const [additionalHours, setAdditionalHours] = useState(0);
-
+  const [checkedOut, setCheckedOut] = useState(place.actual_res.checked_out);
   const handleConfirmUpdate = async () => {
     try {
       if (!startDate || !endDate) {
@@ -51,6 +51,7 @@ function UpdateModal({ place, onClose, onConfirm }) {
         car_plate: carPlate,
         checked_in: checkedIn,
         payed: payed,
+        checked_out: checkedOut,
       };
 
       await updateReservation(place.pk, place.actual_res.id, data);
@@ -129,53 +130,63 @@ function UpdateModal({ place, onClose, onConfirm }) {
               </label>
             </div>
 
-            <div className="form-row checkbox-row">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={payed}
-                  onChange={(e) => setPayed(e.target.checked)}
-                />
-                Paid
-              </label>
-            </div>
-<div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-  <label style={{ margin: 0 }}>
-    <strong>Additional hours:</strong>
-  </label>
-
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <button
-          type="button"
-          onClick={() => setAdditionalHours(Math.max(0, additionalHours - 1))}
-          style={{
-            fontSize: "20px",
-            padding: "4px 10px",
-            cursor: "pointer",
-          }}
-        >
-          -
-        </button>
-
-        <span style={{ fontSize: "20px", minWidth: "20px", textAlign: "center" }}>
-          {additionalHours}
-        </span>
-
-        <button
-          type="button"
-          onClick={() => setAdditionalHours(Math.min(5, additionalHours + 1))}
-          style={{
-            fontSize: "20px",
-            padding: "4px 10px",
-            cursor: "pointer",
-          }}
-        >
-          +
-        </button>
-      </div>
-    </div>
-
+          <div className="form-row checkbox-row">
+            <label>
+              <input
+                type="checkbox"
+                checked={payed}
+                onChange={(e) => setPayed(e.target.checked)}
+              />
+              Paid
+            </label>
           </div>
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <label style={{ margin: 0 }}>
+          <strong>Additional hours:</strong>
+        </label>
+
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <button
+              type="button"
+              onClick={() => setAdditionalHours(Math.max(0, additionalHours - 1))}
+              style={{
+                fontSize: "20px",
+                padding: "4px 10px",
+                cursor: "pointer",
+              }}
+            >
+            -
+          </button>
+
+          <span style={{ fontSize: "20px", minWidth: "20px", textAlign: "center" }}>
+            {additionalHours}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setAdditionalHours(Math.min(5, additionalHours + 1))}
+            style={{
+              fontSize: "20px",
+              padding: "4px 10px",
+              cursor: "pointer",
+            }}
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div className="form-row checkbox-row">
+        <label>
+          <input
+            type="checkbox"
+            checked={checkedOut}
+            onChange={(e) => setCheckedOut(e.target.checked)}
+          />
+          Checked Out
+        </label>
+      </div>
+
+    </div>
 
           <div className="modal-buttons">
             <button className="btn-confirm" onClick={handleConfirmUpdate}>

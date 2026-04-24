@@ -162,11 +162,21 @@ return (
         </div>
 
         <div className="form-row">
-          <span>Checked In: {place.actual_res.checked_in ? "Yes" : "No"}</span>
+          <span>
+            Checked In:{" "}
+            <span className={place.actual_res.checked_in ? "status-green" : "status-red"}>
+              {place.actual_res.checked_in ? "Yes" : "No"}
+            </span>
+          </span>
         </div>
 
         <div className="form-row">
-          <span>Payment Status: {place.actual_res.payed ? "Paid" : "Not Paid"}</span>
+          <span>
+            Payment Status:{" "}
+            <span className={place.actual_res.payed ? "status-green" : "status-red"}>
+              {place.actual_res.payed ? "Paid" : "Not Paid"}
+            </span>
+          </span>
         </div>
 
         <div className="modal-buttons">

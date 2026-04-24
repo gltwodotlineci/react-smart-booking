@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import AuthPage from "./pages/AuthPage";
 import PlacePage from "./pages/PlacePage";
+import CheckedInParkingPages from "./pages/checkedInParkingPages";
 import Layout from "./components/Layout";
 import "./App.css";
 
@@ -29,6 +30,14 @@ function App() {
           element={
             <Layout>
               <PlacePage />
+            </Layout>
+            }
+        />
+        <Route
+          path="/checked-in-places"
+          element={
+            <Layout>
+              <CheckedInParkingPages />
             </Layout>
             }
         />
