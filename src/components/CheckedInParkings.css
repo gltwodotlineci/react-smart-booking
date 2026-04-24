@@ -1,0 +1,14 @@
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 per row */
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.parking-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f9f9f9;
+  text-align: center;
+}
