@@ -63,7 +63,7 @@ export async function updateReservation(placePk, reservationId, data) {
   );
 
   const json = await response.json();
-
+  console.log("Json Response from update:", json);
   if (!response.ok) {
     console.error("Backend error:", json);
     throw new Error("Failed to update reservation");

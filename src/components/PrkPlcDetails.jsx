@@ -179,7 +179,7 @@ return (
           </span>
         </div>
 
-        <div className="modal-buttons">
+        <div className="modal-buttons" style={{ marginTop: "20px", marginBottom: "20px" }}>
           <button
             className="btn-update"
             onClick={() => setShowEditModal(true)}

@@ -37,12 +37,13 @@
 }
 
 .btn-update {
-  background-color: blue;
+  background-color: rgb(75, 75, 229);
   color: white;
   border: none;
   padding: 8px 16px;
   cursor: pointer;
   border-radius: 4px;
+  margin-right: 12px;
 }
 
 .btn-delete {
@@ -52,6 +53,7 @@
   padding: 8px 16px;
   cursor: pointer;
   border-radius: 4px;
+  margin-left: 12px;
 }
 
 .btn-confirm{

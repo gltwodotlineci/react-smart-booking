@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { updateReservation } from "../services/crudResServ";
-
+import "./CheckedInParkings.css";
 
 const formatForInputDateTime = (dateValue) => {
   const date = new Date(dateValue);
@@ -64,8 +64,7 @@ function UpdateModal({ place, onClose, onConfirm }) {
   };
     return (
       <div className="modal-overlay">
-        <div className="modal-box">
-
+        <div className="modal-content">
           <h3>Update Reservation</h3>
 
           <div className="form-section">
@@ -119,19 +118,37 @@ function UpdateModal({ place, onClose, onConfirm }) {
               />
             </div>
 
-            <div className="form-row checkbox-row">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={checkedIn}
-                  onChange={(e) => setCheckedIn(e.target.checked)}
-                />
-                Checked In
-              </label>
-            </div>
+          <div
+            className="form-row checkbox-row"
+            style={{
+              display: "flex",
+              justifyContent: "flex-start",
+              alignItems: "left",
+              alignSelf: "flex-start"
+            }}
+          >
+            <label style={{ display: "flex", alignItems: "left",
+              alignSelf: "flex-start", gap: "8px" }}>
+              <input
+                type="checkbox"
+                checked={checkedIn}
+                onChange={(e) => setCheckedIn(e.target.checked)}
+              />
+              Checked In
+            </label>
+          </div>
 
-          <div className="form-row checkbox-row">
-            <label>
+          <div
+            className="form-row checkbox-row"
+            style={{
+              display: "flex",
+              justifyContent: "flex-start",
+              alignItems: "left",
+              alignSelf: "flex-start"
+            }}
+          >
+            <label style={{ display: "flex", alignItems: "left",
+              alignSelf: "flex-start", gap: "8px" }}>
               <input
                 type="checkbox"
                 checked={payed}
@@ -175,9 +192,18 @@ function UpdateModal({ place, onClose, onConfirm }) {
           </button>
         </div>
       </div>
-      <div className="form-row checkbox-row">
-        <label>
-          <input
+          <div
+            className="form-row checkbox-row"
+            style={{
+              display: "flex",
+              justifyContent: "flex-start",
+              alignItems: "left",
+              alignSelf: "flex-start"
+            }}
+          >
+            <label style={{ display: "flex", alignItems: "left",
+              alignSelf: "flex-start", gap: "8px" }}>
+              <input
             type="checkbox"
             checked={checkedOut}
             onChange={(e) => setCheckedOut(e.target.checked)}

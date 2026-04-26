@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL;
 
@@ -13,6 +13,7 @@ function getCookie(name) {
 export default function Layout({ children }) {
   const [isAuth, setIsAuth] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -66,6 +67,9 @@ export default function Layout({ children }) {
     return <div>Loading...</div>;
   }
 
+  // ✅ Check current page
+  const isCheckedInPage = location.pathname === "/checked-in-places";
+
   return (
     <div>
       <header
@@ -77,9 +81,15 @@ export default function Layout({ children }) {
         }}
       >
         {isAuth && (
-          <button onClick={() => navigate("/checked-in-places")}>
-            Checked-in Places
-          </button>
+          isCheckedInPage ? (
+            <button onClick={() => navigate("/calendar/")}>
+              Calendar
+            </button>
+          ) : (
+            <button onClick={() => navigate("/checked-in-places")}>
+              Checked-in Places
+            </button>
+          )
         )}
 
         {isAuth ? (

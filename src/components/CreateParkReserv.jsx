@@ -56,7 +56,7 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-box">
+      <div className="modal-content">
 
         <h3>Create your reservation</h3>
 
