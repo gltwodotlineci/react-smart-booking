@@ -62,13 +62,13 @@ export default function Layout({ children }) {
     navigate("/");
   };
 
-  // optional: avoid flicker before check finishes
   if (isAuth === null) {
     return <div>Loading...</div>;
   }
 
-  // ✅ Check current page
+  // Page checks
   const isCheckedInPage = location.pathname === "/checked-in-places";
+  const isParkingPage = location.pathname === "/parking-spots";
 
   return (
     <div>
@@ -81,15 +81,29 @@ export default function Layout({ children }) {
         }}
       >
         {isAuth && (
-          isCheckedInPage ? (
-            <button onClick={() => navigate("/calendar/")}>
-              Calendar
-            </button>
-          ) : (
-            <button onClick={() => navigate("/checked-in-places")}>
-              Checked-in Places
-            </button>
-          )
+          <>
+            {/* Parking Spots (LEFT) */}
+            {isParkingPage ? (
+              <button onClick={() => navigate("/calendar/")}>
+                Calendar
+              </button>
+            ) : (
+              <button onClick={() => navigate("/parking-spots")}>
+                Parking Spots
+              </button>
+            )}
+
+            {/* Checked-in Places (RIGHT) */}
+            {isCheckedInPage ? (
+              <button onClick={() => navigate("/calendar/")}>
+                Calendar
+              </button>
+            ) : (
+              <button onClick={() => navigate("/checked-in-places")}>
+                Checked-in Places
+              </button>
+            )}
+          </>
         )}
 
         {isAuth ? (
