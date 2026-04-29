@@ -13,35 +13,31 @@ const formatForInputDateTime = (dateValue) => {
 
   const hours = String(date.getHours()).padStart(2, "0");
   const minutes = String(date.getMinutes()).padStart(2, "0");
+
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 };
 
 function UpdateModal({ place, onClose, onConfirm }) {
-  const formatForInput = (date) => {
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  };
-
+  const [errorMessage, setErrorMessage] = useState("");
 
   const [startDate, setStartDate] = useState(place.actual_res.start_date);
   const [endDate, setEndDate] = useState(place.actual_res.end_date);
   const [checkedIn, setCheckedIn] = useState(place.actual_res.checked_in);
   const [payed, setPayed] = useState(place.actual_res.payed);
   const [carBrand, setCarBrand] = useState(place.actual_res.car_brand || "");
-  const [carColor, setCarColor] = useState(place.actual_res.car_color || "");  
+  const [carColor, setCarColor] = useState(place.actual_res.car_color || "");
   const [carPlate, setCarPlate] = useState(place.actual_res.car_plate || "");
   const [additionalHours, setAdditionalHours] = useState(0);
   const [checkedOut, setCheckedOut] = useState(place.actual_res.checked_out);
+
   const handleConfirmUpdate = async () => {
     try {
+      setErrorMessage("");
+
       if (!startDate || !endDate) {
-        alert("Start and End date are required");
+        setErrorMessage("Start and End date are required");
         return;
       }
-      
 
       const data = {
         car_brand: carBrand,
@@ -59,76 +55,78 @@ function UpdateModal({ place, onClose, onConfirm }) {
       onConfirm(data);
       onClose();
     } catch (error) {
-      console.error("Update failed:__ ", error);
+      console.error("Update failed:", error);
+
+      setErrorMessage(
+        error?.response?.data?.detail ||
+        error?.response?.data?.message ||
+        error.message ||
+        "An unexpected error occurred"
+      );
     }
   };
-    return (
-      <div className="modal-overlay">
-        <div className="modal-content">
-          <h3>Update Reservation</h3>
 
-          <div className="form-section">
+  return (
+    <div className="modal-overlay">
+      <div className="modal-content">
+        <h3>Update Reservation</h3>
 
-            <p className="form-title">
-              <strong>Parking:</strong> {place.name}
-            </p>
-            <div className="form-row">
-              <label><strong>From:</strong></label>
+        <div className="form-section">
+          <p className="form-title">
+            <strong>Parking:</strong> {place.name}
+          </p>
+
+          {/* START DATE */}
+          <div className="form-row">
+            <label><strong>From:</strong></label>
             <input
               type="datetime-local"
-              value={formatForInputDateTime(place.actual_res.start_date)}
+              value={formatForInputDateTime(startDate)}
               onChange={(e) => setStartDate(e.target.value)}
             />
-            </div>
+          </div>
 
-            <div className="form-row">
-              <label><strong>To:</strong></label>
+          {/* END DATE */}
+          <div className="form-row">
+            <label><strong>To:</strong></label>
             <input
               type="datetime-local"
-              value={formatForInputDateTime(place.actual_res.end_date)}
+              value={formatForInputDateTime(endDate)}
               onChange={(e) => setEndDate(e.target.value)}
             />
-            </div>
+          </div>
 
+          {/* CAR INFO */}
+          <div className="form-row">
+            <label>Car Brand</label>
+            <input
+              type="text"
+              value={carBrand}
+              onChange={(e) => setCarBrand(e.target.value)}
+            />
+          </div>
 
-            <div className="form-row">
-              <label>Car Brand</label>
-              <input
-                type="text"
-                value={carBrand}
-                onChange={(e) => setCarBrand(e.target.value)}
-              />
-            </div>
+          <div className="form-row">
+            <label>Car Color</label>
+            <input
+              type="text"
+              value={carColor}
+              onChange={(e) => setCarColor(e.target.value)}
+            />
+          </div>
 
-            <div className="form-row">
-              <label>Car Color</label>
-              <input
-                type="text"
-                value={carColor}
-                onChange={(e) => setCarColor(e.target.value)}
-              />
-            </div>
+          <div className="form-row">
+            <label>Plate Number</label>
+            <input
+              type="text"
+              value={carPlate}
+              onChange={(e) => setCarPlate(e.target.value)}
+            />
+          </div>
 
-            <div className="form-row">
-              <label>Plate Number</label>
-              <input
-                type="text"
-                value={carPlate}
-                onChange={(e) => setCarPlate(e.target.value)}
-              />
-            </div>
-
-          <div
-            className="form-row checkbox-row"
-            style={{
-              display: "flex",
-              justifyContent: "flex-start",
-              alignItems: "left",
-              alignSelf: "flex-start"
-            }}
-          >
-            <label style={{ display: "flex", alignItems: "left",
-              alignSelf: "flex-start", gap: "8px" }}>
+          {/* CHECKBOXES */}
+          <div className="form-row checkbox-row">
+            <label>
               <input
                 type="checkbox"
                 checked={checkedIn}
@@ -138,17 +136,8 @@ function UpdateModal({ place, onClose, onConfirm }) {
             </label>
           </div>
 
-          <div
-            className="form-row checkbox-row"
-            style={{
-              display: "flex",
-              justifyContent: "flex-start",
-              alignItems: "left",
-              alignSelf: "flex-start"
-            }}
-          >
-            <label style={{ display: "flex", alignItems: "left",
-              alignSelf: "flex-start", gap: "8px" }}>
+          <div className="form-row checkbox-row">
+            <label>
               <input
                 type="checkbox"
                 checked={payed}
@@ -157,75 +146,61 @@ function UpdateModal({ place, onClose, onConfirm }) {
               Paid
             </label>
           </div>
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <label style={{ margin: 0 }}>
-          <strong>Additional hours:</strong>
-        </label>
 
+          {/* ADDITIONAL HOURS */}
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <label>
+              <strong>Additional hours:</strong>
+            </label>
+
             <button
               type="button"
               onClick={() => setAdditionalHours(Math.max(0, additionalHours - 1))}
-              style={{
-                fontSize: "20px",
-                padding: "4px 10px",
-                cursor: "pointer",
-              }}
             >
-            -
-          </button>
-
-          <span style={{ fontSize: "20px", minWidth: "20px", textAlign: "center" }}>
-            {additionalHours}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setAdditionalHours(Math.min(5, additionalHours + 1))}
-            style={{
-              fontSize: "20px",
-              padding: "4px 10px",
-              cursor: "pointer",
-            }}
-          >
-            +
-          </button>
-        </div>
-      </div>
-          <div
-            className="form-row checkbox-row"
-            style={{
-              display: "flex",
-              justifyContent: "flex-start",
-              alignItems: "left",
-              alignSelf: "flex-start"
-            }}
-          >
-            <label style={{ display: "flex", alignItems: "left",
-              alignSelf: "flex-start", gap: "8px" }}>
-              <input
-            type="checkbox"
-            checked={checkedOut}
-            onChange={(e) => setCheckedOut(e.target.checked)}
-          />
-          Checked Out
-        </label>
-      </div>
-
-    </div>
-
-          <div className="modal-buttons">
-            <button className="btn-confirm" onClick={handleConfirmUpdate}>
-              Confirm Update
+              -
             </button>
-            <button className="btn-cancel" onClick={onClose}>
-              Cancel
+
+            <span>{additionalHours}</span>
+
+            <button
+              type="button"
+              onClick={() => setAdditionalHours(Math.min(5, additionalHours + 1))}
+            >
+              +
             </button>
           </div>
 
+          <div className="form-row checkbox-row">
+            <label>
+              <input
+                type="checkbox"
+                checked={checkedOut}
+                onChange={(e) => setCheckedOut(e.target.checked)}
+              />
+              Checked Out
+            </label>
+          </div>
         </div>
+
+        {/* BUTTONS */}
+        <div className="modal-buttons">
+          <button className="btn-confirm" onClick={handleConfirmUpdate}>
+            Confirm Update
+          </button>
+          <button className="btn-cancel" onClick={onClose}>
+            Cancel
+          </button>
+        </div>
+
+        {/* ERROR MESSAGE */}
+        {errorMessage && (
+          <p style={{ color: "red", marginTop: "10px" }}>
+            {errorMessage}
+          </p>
+        )}
       </div>
-    );
+    </div>
+  );
 }
 
 export default UpdateModal;

@@ -107,3 +107,9 @@
 .submit-btn:hover {
   background: #1d4ed8;
 }
+
+.error-text {
+  color: #e74c3c;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}

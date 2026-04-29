@@ -1,8 +1,8 @@
 .places-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 5 equal columns */
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
-  justify-items: center; /* centers items horizontally in each column */
+  justify-items: center;
   margin-top: 20px;
 }
 
@@ -20,6 +20,21 @@
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
+}
+
+.place-card {
+  border: 4px solid transparent;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);  
+}
+
+.place-card.available {
+  border-color: green;
+}
+
+.place-card.not-available {
+  border-color: red;
 }
 
 .place-card:hover {

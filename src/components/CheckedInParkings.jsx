@@ -17,11 +17,13 @@ function CheckedInParkings({ onClose, onConfirm }) {
 
   const [showConfirm, setShowConfirm] = useState(false);
 
-  // ✅ OPEN MODAL + INIT DATA
+  const [errorMessage, setErrorMessage] = useState("");
+
   function openModal(parkingId) {
     const reservation = reservationsMap[parkingId];
 
     setSelectedParking(parkingId);
+    setErrorMessage(""); // reset error
 
     if (reservation) {
       setPaid(reservation.payed);
@@ -35,12 +37,12 @@ function CheckedInParkings({ onClose, onConfirm }) {
 
   const handleConfirm = async () => {
     try {
-      const reservation = reservationsMap[selectedParking];
+      setErrorMessage(""); // reset before request
 
+      const reservation = reservationsMap[selectedParking];
       if (!reservation) return;
 
       const data = {
-        // end_date: endDate,
         payed: paid,
         checked_out: checkedOut,
         car_brand: carBrand,
@@ -50,16 +52,22 @@ function CheckedInParkings({ onClose, onConfirm }) {
 
       await updateReservation(selectedParking, reservation.id, data);
 
-      // ✅ SAFE CALLS
       if (onConfirm) onConfirm(data);
       if (onClose) onClose();
 
-      // ✅ CLOSE MODALS
       setShowConfirm(false);
       setSelectedParking(null);
 
     } catch (error) {
-      console.error("Update failed:__ ", error);
+      console.error("Update failed:", error);
+
+      setErrorMessage(
+        error?.response?.data?.detail ||
+        error?.detail ||
+        error?.response?.data?.message ||
+        error?.message ||
+        "An unexpected error occurred"
+      );
     }
   };
 
@@ -207,7 +215,10 @@ function CheckedInParkings({ onClose, onConfirm }) {
 
             <br /><br />
 
-            <button onClick={() => setShowConfirm(true)}>
+            <button onClick={() => {
+              setErrorMessage(""); // reset before confirm modal
+              setShowConfirm(true);
+            }}>
               Update
             </button>
 
@@ -238,6 +249,12 @@ function CheckedInParkings({ onClose, onConfirm }) {
             <button onClick={() => setShowConfirm(false)}>
               No
             </button>
+
+            {errorMessage && (
+              <p style={{ color: "red", marginTop: "10px" }}>
+                {errorMessage}
+              </p>
+            )}
           </div>
         </div>
       )}

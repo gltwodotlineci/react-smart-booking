@@ -37,11 +37,24 @@
   background: #e5e7eb;
 }
 
-/* Days grid */
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
+}
+
+/* Days grid */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.weekday {
+  padding: 8px 0;
+  font-size: 14px;
 }
 
 /* Each day */

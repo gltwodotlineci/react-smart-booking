@@ -17,7 +17,6 @@ export async function fetchParkingPlaces(start, end) {
   return await response.json();
 }
 
-
 // Fetch details for ONE parking place
 export async function fetchParkingPlaceDetails(id, start, end) {
   const url = `${baseUrl}/api/parking-places/${id}/?start_date=${start}&end_date=${end}`;

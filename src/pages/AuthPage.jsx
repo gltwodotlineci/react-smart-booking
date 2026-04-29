@@ -28,7 +28,10 @@ export default function AuthPage() {
 
   const [loggedIn, setLoggedIn] = useState(false);
 
-  // Check auth when page loads
+  // NEW: error states
+  const [loginError, setLoginError] = useState("");
+  const [signupError, setSignupError] = useState("");
+
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -37,11 +40,7 @@ export default function AuthPage() {
           credentials: "include",
         });
 
-        if (response.status === 200) {
-          setLoggedIn(true);
-        } else {
-          setLoggedIn(false);
-        }
+        setLoggedIn(response.status === 200);
       } catch (error) {
         console.error("Check auth failed:", error);
         setLoggedIn(false);
@@ -57,6 +56,7 @@ export default function AuthPage() {
       ...loginData,
       [e.target.name]: e.target.value,
     });
+    setLoginError("");
   };
 
   // SIGNUP INPUT
@@ -65,6 +65,7 @@ export default function AuthPage() {
       ...signupData,
       [e.target.name]: e.target.value,
     });
+    setSignupError(""); // ✅ clear error while typing
   };
 
   // LOGIN
@@ -88,12 +89,16 @@ export default function AuthPage() {
 
       if (response.ok) {
         setLoggedIn(true);
+        setLoginError("");
       } else {
         const data = await response.json().catch(() => ({}));
-        alert(data.detail || "Erreur login");
+        setLoginError(
+          data.detail || "Nom d'utilisateur ou mot de passe incorrect"
+        );
       }
     } catch (error) {
       console.error("Login error:", error);
+      setLoginError("Erreur réseau. Réessaie.");
     }
   };
 
@@ -119,12 +124,12 @@ export default function AuthPage() {
     }
   };
 
-  // SIGNUP (FIXED)
+  // SIGNUP
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
 
     if (signupData.password1 !== signupData.password2) {
-      alert("Les mots de passe ne correspondent pas.");
+      setSignupError("Les mots de passe ne correspondent pas.");
       return;
     }
 
@@ -148,12 +153,8 @@ export default function AuthPage() {
       const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
-        console.log("SIGNUP SUCCESS:", data);
-
-        // 🔥 IMPORTANT FIX: go directly to logged-in page
         setLoggedIn(true);
 
-        // reset form
         setSignupData({
           email: "",
           username: "",
@@ -161,9 +162,9 @@ export default function AuthPage() {
           password2: "",
         });
 
+        setSignupError("");
       } else {
-        console.error("SIGNUP FAILED:", data);
-        alert(
+        setSignupError(
           data.username ||
           data.email ||
           data.password ||
@@ -173,10 +174,10 @@ export default function AuthPage() {
       }
     } catch (error) {
       console.error("Signup error:", error);
+      setSignupError("Erreur réseau. Réessaie.");
     }
   };
 
-  // IF LOGGED IN → SHOW APP
   if (loggedIn) {
     return <ChoosePage onLogout={handleLogout} />;
   }
@@ -216,7 +217,6 @@ export default function AuthPage() {
                 name="username"
                 value={loginData.username}
                 onChange={handleLoginChange}
-                placeholder="Entrez votre username"
                 required
               />
             </div>
@@ -228,10 +228,12 @@ export default function AuthPage() {
                 name="password"
                 value={loginData.password}
                 onChange={handleLoginChange}
-                placeholder="Entrez votre mot de passe"
                 required
               />
             </div>
+
+            {/* LOGIN ERROR */}
+            {loginError && <p className="error-text">{loginError}</p>}
 
             <button type="submit" className="submit-btn">
               Se connecter
@@ -246,7 +248,6 @@ export default function AuthPage() {
                 name="email"
                 value={signupData.email}
                 onChange={handleSignupChange}
-                placeholder="Entrez votre email"
                 required
               />
             </div>
@@ -258,7 +259,6 @@ export default function AuthPage() {
                 name="username"
                 value={signupData.username}
                 onChange={handleSignupChange}
-                placeholder="Choisissez un username"
                 required
               />
             </div>
@@ -270,7 +270,6 @@ export default function AuthPage() {
                 name="password1"
                 value={signupData.password1}
                 onChange={handleSignupChange}
-                placeholder="Entrez votre mot de passe"
                 required
               />
             </div>
@@ -282,10 +281,12 @@ export default function AuthPage() {
                 name="password2"
                 value={signupData.password2}
                 onChange={handleSignupChange}
-                placeholder="Confirmez votre mot de passe"
                 required
               />
             </div>
+
+            {/* SIGNUP ERROR */}
+            {signupError && <p className="error-text">{signupError}</p>}
 
             <button type="submit" className="submit-btn">
               Créer un compte
