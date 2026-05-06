@@ -11,6 +11,12 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
     return `${year}-${month}-${day}`;
   };
 
+  const formatHourForInput = (hour) => {
+    if (!hour) return "00:00";
+
+    return hour.slice(0, 5);
+  }
+
   const [nameRes, setResName] = useState("");
   const [room, setRoom] = useState("");
   const [startDate, setStartDate] = useState(formatForInput(start));
@@ -21,10 +27,11 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
   const [checkedIn, setCheckedIn] = useState(false);
   const [paid, setPaid] = useState(false);
   const [checkedOut, setCheckedOut] = useState(false);
+  const [startHour, setStartHour] = useState(formatHourForInput(place.check_in_time));
+  const [endHour, setEndHour] = useState(formatHourForInput(place.check_out_time));
 
   const handleConfirmCreate = async() => {
     try{
-
       // Only required validation
       if (!startDate || !endDate || !nameRes) {
         alert("Start and End date and Name are required");
@@ -36,8 +43,8 @@ function CreateParkingModal({ place, start, end, onClose, onConfirm }) {
         parking_place: place.pk,
         name_res: nameRes,
         room: room,
-        start_date: startDate +"T12:00:00Z",
-        end_date: endDate +"T11:59:00Z",
+        start_date: startDate+"T" + startHour + ":00Z",
+        end_date: endDate +"T" + endHour + ":00Z",
         car_brand: carBrand,
         car_color: carColor,
         car_plate: plateNumber,

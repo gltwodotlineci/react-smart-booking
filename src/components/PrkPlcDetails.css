@@ -68,7 +68,6 @@
   border: 2px solid red;
 }
 
-
 .btn-reserve {
   background-color: green;
   color: white;
@@ -117,25 +116,57 @@
 }
 
 .form-section {
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1.9rem;
+  line-height: 1.7;
+
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  padding: 20px 25px;
+  margin-bottom: 25px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .form-title {
-  font-size: 1.3rem;
-  margin-bottom: 15px;
+  font-size: 2.0rem;
+  margin-bottom: 18px;
+  font-weight: 600;
 }
 
 .form-row {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
 .form-row input {
-  margin-top: 4px;
-  padding: 6px;
-  font-size: 1rem;
+  margin-top: 6px;
+  padding: 8px;
+  font-size: 1.8rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+/* Make labels and spans a bit clearer */
+.form-row label,
+.form-row span {
+  font-size: 1.7rem;
+}
+
+/* Optional: space between sections */
+.form-section + .form-section {
+  margin-top: 10px;
+}
+
+/* Buttons container tweak */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
 }
 
 .checkbox-row label {
@@ -158,4 +189,34 @@
 .status-red {
   color: red;
   font-weight: bold;
+}
+
+.reservation-card {
+  background: #ffffff;
+  margin-top: 1.5%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid #303133;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 12px blue;  
+}
+
+.reservation-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reservation-title {
+  margin: 0 0 8px 0;
+}
+
+.reservation-dates {
+  display: flex;
+  gap: 10px;
+  font-size: 1.5rem;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }

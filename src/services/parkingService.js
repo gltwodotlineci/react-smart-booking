@@ -20,7 +20,6 @@ export async function fetchParkingPlaces(start, end) {
 // Fetch details for ONE parking place
 export async function fetchParkingPlaceDetails(id, start, end) {
   const url = `${baseUrl}/api/parking-places/${id}/?start_date=${start}&end_date=${end}`;
-  console.log("URL:::: ", url);
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -52,6 +51,7 @@ export function formatDateTime(dateValue){
   const timePart = date.toLocaleTimeString("fr-FR", {
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "UTC",
   });
 
   return `${datePart} ${timePart}`;
